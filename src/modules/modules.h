@@ -1,18 +1,18 @@
-// AlperFirmware - module registry
-// Every menu entry maps to one module. A module gets control, does its job
-// until the operator presses BACK, then returns to the menu.
+// AlperFirmware - modul kayit defteri
+// Her menu ogesi bir module karsilik gelir. Modul kontrolu alir, isini yapar;
+// operator BACK'e basinca menuye doner.
 #pragma once
 #include <Arduino.h>
 
 typedef void (*AlperModuleFn)();
 
 struct AlperModule {
-  const char*   label;   // menu label
-  AlperModuleFn run;     // entry point
-  bool          offensive; // gated behind the authorization confirm
+  const char*   label;     // menu etiketi
+  AlperModuleFn run;       // giris noktasi
+  bool          offensive; // yetki onayi arkasinda mi
 };
 
-// --- module entry points (implemented in modules.cpp) ---
+// --- modul giris noktalari (modules.cpp icinde) ---
 void mod_wifi_scan();
 void mod_deauth();
 void mod_beacon_spam();
@@ -21,7 +21,7 @@ void mod_wardrive();
 void mod_packet_mon();
 void mod_settings();
 
-// Ordered exactly like the UI mockup.
+// Tam olarak UI tasarimindaki sirada.
 static AlperModule ALPER_MENU[] = {
   { "WiFi SCAN",   mod_wifi_scan,   false },
   { "DEAUTH",      mod_deauth,      true  },

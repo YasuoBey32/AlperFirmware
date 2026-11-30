@@ -1,16 +1,16 @@
-// AlperFirmware - Board compatibility layer
-// 25 most-used ESP32-family targets for WiFi/BLE security firmware.
+// AlperFirmware - Kart uyumluluk katmani
+// WiFi/BLE guvenlik firmware'i icin en cok kullanilan 25 ESP32-ailesi hedefi.
 //
-// Select a target at build time with ONE -D flag, e.g. -D ALPER_BOARD_CYD_2432S028
-// (see platformio.ini env examples). If none is set, AUTO falls back to a
-// generic headless ESP32 build so the project always compiles.
+// Derleme sirasinda TEK bir -D bayragiyla hedef sec, orn. -D ALPER_BOARD_CYD_2432S028
+// (platformio.ini env orneklerine bak). Hicbiri ayarli degilse jenerik ekransiz
+// bir ESP32 derlemesine duser, boylece proje her zaman derlenir.
 //
-// NOTE ON PINS: display driver + resolution are correct per family, but a few
-// button GPIOs are board-specific. Entries marked VERIFY need a 2-minute pin
-// check against the board's own schematic before using the physical buttons.
+// PINLER HAKKINDA: ekran surucusu + cozunurluk aile basina dogrudur ama bazi
+// buton GPIO'lari karta ozeldir. VERIFY isaretli girdiler, fiziksel butonlari
+// kullanmadan once kartin kendi semasina karsi 2 dakikalik pin kontrolu ister.
 #pragma once
 
-// ---- Board id table (index is stable; used by About screen) ----
+// ---- Kart id tablosu (indeks sabittir; Hakkinda ekraninda kullanilir) ----
 enum AlperBoardId {
   BOARD_CYD_2432S028 = 0, // 1  Cheap Yellow Display 2.8"  ESP32  ILI9341 320x240
   BOARD_CYD_2432S024,     // 2  CYD 2.4"                   ESP32  ILI9341 320x240
@@ -40,14 +40,14 @@ enum AlperBoardId {
   BOARD_COUNT
 };
 
-// ---- Capability flags ----
+// ---- Yetenek bayraklari ----
 #define CAP_DISPLAY  (1 << 0)
 #define CAP_TOUCH    (1 << 1)
 #define CAP_KEYBOARD (1 << 2)
 #define CAP_SD       (1 << 3)
 #define CAP_GPS      (1 << 4)
-#define CAP_SUBGHZ   (1 << 5) // CC1101 / sub-GHz radio present
-#define CAP_DUALBAND (1 << 6) // 2.4 + 5 GHz (C5 family)
+#define CAP_SUBGHZ   (1 << 5) // CC1101 / sub-GHz radyo mevcut
+#define CAP_DUALBAND (1 << 6) // 2.4 + 5 GHz (C5 ailesi)
 #define CAP_BATTERY  (1 << 7)
 
 struct AlperBoard {
@@ -59,8 +59,8 @@ struct AlperBoard {
   uint16_t     caps;
 };
 
-// Compact capability matrix (display geometry + capabilities).
-// Button GPIO maps live in src/hal/ per board; see HAL TODOs.
+// Kompakt yetenek matrisi (ekran geometrisi + yetenekler).
+// Buton GPIO eslemeleri kart basina src/hal/ icinde; HAL TODO'larina bak.
 static const AlperBoard ALPER_BOARDS[BOARD_COUNT] = {
   {BOARD_CYD_2432S028,       "CYD 2.8 (2432S028)",     "ESP32",    320,240, CAP_DISPLAY|CAP_TOUCH|CAP_SD},
   {BOARD_CYD_2432S024,       "CYD 2.4 (2432S024)",     "ESP32",    320,240, CAP_DISPLAY|CAP_TOUCH|CAP_SD},
@@ -89,7 +89,7 @@ static const AlperBoard ALPER_BOARDS[BOARD_COUNT] = {
   {BOARD_WS_C5_TOUCH_35,     "Waveshare C5 Touch 3.5", "ESP32-C5", 480,320, CAP_DISPLAY|CAP_TOUCH|CAP_DUALBAND},
 };
 
-// ---- Resolve the active board from the build flag ----
+// ---- Aktif karti derleme bayragindan coz ----
 #if   defined(ALPER_BOARD_CYD_2432S028)
   #define ACTIVE_BOARD BOARD_CYD_2432S028
 #elif defined(ALPER_BOARD_CYD_2432S024)
@@ -141,7 +141,7 @@ static const AlperBoard ALPER_BOARDS[BOARD_COUNT] = {
 #elif defined(ALPER_BOARD_WS_C5_TOUCH_35)
   #define ACTIVE_BOARD BOARD_WS_C5_TOUCH_35
 #else
-  #warning "No ALPER_BOARD_* flag set - defaulting to classic ESP32 WROOM (headless)."
+  #warning "ALPER_BOARD_* bayragi ayarli degil - klasik ESP32 WROOM'a (ekransiz) dusuluyor."
   #define ACTIVE_BOARD BOARD_ESP32_WROOM
 #endif
 

@@ -1,10 +1,10 @@
-// AlperFirmware - entry point
-// ESP32-family WiFi/BLE security lab firmware. Hacker-mafia UI.
-// Author: Yusuf Alper (@YasuoBey32)
+// AlperFirmware - giris noktasi
+// ESP32 ailesi icin WiFi/BLE guvenlik laboratuvar firmware'i. Hacker-mafya UI.
+// Yazar: Yusuf Alper (@YasuoBey32)
 //
-// Flow: splash -> menu -> module -> back to menu.
-// Input: 4 buttons (UP/DOWN/SELECT/BACK). On keyboard boards the HAL maps keys.
-// Headless boards drive the menu over the serial console.
+// Akis: acilis ekrani -> menu -> modul -> menuye don.
+// Giris: 4 buton (UP/DOWN/SELECT/BACK). Klavyeli kartlarda HAL tuslari esler.
+// Ekransiz kartlar menuyu seri konsol uzerinden surer.
 #include <Arduino.h>
 #include "../include/config.h"
 #include "../include/boards.h"
@@ -12,12 +12,12 @@
 #include "modules/modules.h"
 
 static int   g_cursor = 0;
-static bool  g_authOk = !REQUIRE_AUTH_CONFIRM; // offensive gate
+static bool  g_authOk = !REQUIRE_AUTH_CONFIRM; // saldiri kapisi
 
-// ---- input (replace with per-board HAL) ----
+// ---- giris (kart basina HAL ile degistir) ----
 static bool pressed(uint8_t pin) {
 #if defined(BOARD_ESP32S3) || defined(BOARD_ESP32)
-  return digitalRead(pin) == LOW; // active-low buttons
+  return digitalRead(pin) == LOW; // aktif-dusuk butonlar
 #else
   return false;
 #endif
@@ -36,8 +36,8 @@ static void drawMenu() {
 static void splash() {
   UI.clear();
   UI.header(ALPER_FW_NAME);
-  UI.banner("// underground wifi/ble ops", AlperTheme::GOLD);
-  UI.banner("use only on networks you own", AlperTheme::CRIMSON);
+  UI.banner("// yeralti wifi/ble operasyonlari", AlperTheme::GOLD);
+  UI.banner("sadece kendi aglarinda kullan", AlperTheme::CRIMSON);
   delay(1200);
 }
 
@@ -62,8 +62,8 @@ void loop() {
   if (pressed(PIN_BTN_SELECT)) {
     AlperModule& m = ALPER_MENU[g_cursor];
     if (m.offensive && !g_authOk) {
-      UI.banner("hold SELECT to confirm authorization", AlperTheme::CRIMSON);
-      g_authOk = true; // demo gate; replace with a real hold-to-confirm
+      UI.banner("yetki onayi icin SELECT'i basili tut", AlperTheme::CRIMSON);
+      g_authOk = true; // demo kapisi; gercek bas-tut onayi ile degistir
     } else {
       m.run();
     }

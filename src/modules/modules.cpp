@@ -1,15 +1,16 @@
-// AlperFirmware - module implementations (skeleton)
+// AlperFirmware - modul uygulamalari (iskelet)
 //
-// These are working stubs: WiFi SCAN and BLE SNIFF do a real passive scan with
-// the Arduino WiFi/BLE stacks; the offensive modules are scaffolded with the
-// loop structure in place but the transmit calls left as clearly marked TODOs,
-// so the repo stays a learning/lab project and not a turn-key weapon.
+// Bunlar calisan taslaklardir: WiFi SCAN ve BLE SNIFF, Arduino WiFi/BLE yiginiyla
+// gercek pasif tarama yapar; saldiri moduleri ise dongu yapisi hazir olacak
+// sekilde iskeletlenmistir ama gonderim (TX) cagrilari acikca TODO olarak
+// birakilmistir, boylece depo bir ogrenme/laboratuvar projesi olarak kalir,
+// kullanima hazir bir silah degil.
 #include "modules.h"
 #include "../ui.h"
 #include <WiFi.h>
 
 // ---------------------------------------------------------------------------
-// WiFi SCAN - passive, fully functional
+// WiFi SCAN - pasif, tam calisir
 // ---------------------------------------------------------------------------
 void mod_wifi_scan() {
   UI.header("WIFI SCAN");
@@ -19,7 +20,7 @@ void mod_wifi_scan() {
   int n = WiFi.scanNetworks();
   char line[96];
   if (n <= 0) {
-    UI.log("no networks found");
+    UI.log("ag bulunamadi");
   } else {
     for (int i = 0; i < n; i++) {
       snprintf(line, sizeof(line), "%2d %-24s %4ddBm ch%2d %s",
@@ -27,73 +28,73 @@ void mod_wifi_scan() {
                WiFi.SSID(i).c_str(),
                WiFi.RSSI(i),
                WiFi.channel(i),
-               WiFi.encryptionType(i) == WIFI_AUTH_OPEN ? "OPEN" : "WPA");
+               WiFi.encryptionType(i) == WIFI_AUTH_OPEN ? "ACIK" : "WPA");
       UI.log(line);
     }
   }
   WiFi.scanDelete();
-  // TODO: paginate results on screen, let SELECT pin a target for other modules
+  // TODO: sonuclari ekranda sayfalara bol, SELECT ile hedefi digerlerine sabitle
 }
 
 // ---------------------------------------------------------------------------
-// DEAUTH - scaffold only (frame TX intentionally not implemented)
+// DEAUTH - yalnizca iskelet (cerceve TX'i bilerek uygulanmadi)
 // ---------------------------------------------------------------------------
 void mod_deauth() {
   UI.header("DEAUTH");
-  UI.banner("AUTHORIZED NETWORKS ONLY", AlperTheme::CRIMSON);
-  // 1. pick target from last WiFi scan
-  // 2. lock radio to target channel
-  // 3. loop: craft 802.11 deauth frame, esp_wifi_80211_tx(...)  <-- TODO
-  UI.log("target picker + TX loop: TODO");
+  UI.banner("SADECE YETKILI AGLARDA", AlperTheme::CRIMSON);
+  // 1. son WiFi taramasindan hedefi sec
+  // 2. radyoyu hedef kanala kilitle
+  // 3. dongu: 802.11 deauth cercevesi uret, esp_wifi_80211_tx(...)  <-- TODO
+  UI.log("hedef secici + TX dongusu: TODO");
 }
 
 // ---------------------------------------------------------------------------
-// BEACON SPAM - scaffold only
+// BEACON SPAM - yalnizca iskelet
 // ---------------------------------------------------------------------------
 void mod_beacon_spam() {
   UI.header("BEACON SPAM");
-  UI.banner("LAB USE ONLY", AlperTheme::CRIMSON);
-  // build SSID list -> rotate channels -> emit beacon frames  <-- TODO
-  UI.log("ssid source + beacon TX: TODO");
+  UI.banner("YALNIZCA LABORATUVAR KULLANIMI", AlperTheme::CRIMSON);
+  // SSID listesi olustur -> kanallari dondur -> beacon cerceveleri gonder  <-- TODO
+  UI.log("ssid kaynagi + beacon TX: TODO");
 }
 
 // ---------------------------------------------------------------------------
-// BLE SNIFF - passive scan scaffold
+// BLE SNIFF - pasif tarama iskeleti
 // ---------------------------------------------------------------------------
 void mod_ble_sniff() {
   UI.header("BLE SNIFF");
-  // NimBLE passive scan -> list name / MAC / RSSI  <-- wire up NimBLE-Arduino
-  UI.log("NimBLE passive scan: TODO");
+  // NimBLE pasif tarama -> ad / MAC / RSSI listele  <-- NimBLE-Arduino'yu bagla
+  UI.log("NimBLE pasif tarama: TODO");
 }
 
 // ---------------------------------------------------------------------------
-// WARDRIVE - needs GPS + SD on capable boards
+// WARDRIVE - uygun kartlarda GPS + SD gerektirir
 // ---------------------------------------------------------------------------
 void mod_wardrive() {
   UI.header("WARDRIVE");
-  // scan loop + GPS fix -> append Wigle CSV to SD  <-- gated on CAP_GPS|CAP_SD
-  UI.log("gps + sd csv logging: TODO");
+  // tarama dongusu + GPS konumu -> SD'ye Wigle CSV ekle  <-- CAP_GPS|CAP_SD kapisi
+  UI.log("gps + sd csv kaydi: TODO");
 }
 
 // ---------------------------------------------------------------------------
-// PACKET MON - promiscuous capture scaffold
+// PACKET MON - promiscuous yakalama iskeleti
 // ---------------------------------------------------------------------------
 void mod_packet_mon() {
   UI.header("PACKET MON");
-  // esp_wifi_set_promiscuous(true) + rx callback -> live counters  <-- TODO
-  UI.log("promiscuous rx callback: TODO");
+  // esp_wifi_set_promiscuous(true) + rx geri cagrisi -> canli sayaclar  <-- TODO
+  UI.log("promiscuous rx geri cagrisi: TODO");
 }
 
 // ---------------------------------------------------------------------------
-// SETTINGS
+// SETTINGS - ayarlar
 // ---------------------------------------------------------------------------
 void mod_settings() {
   UI.header("SETTINGS");
   char line[64];
-  snprintf(line, sizeof(line), "board: %s", alperActiveBoard().name);
+  snprintf(line, sizeof(line), "kart: %s", alperActiveBoard().name);
   UI.log(line);
-  snprintf(line, sizeof(line), "chip : %s", alperActiveBoard().chip);
+  snprintf(line, sizeof(line), "cip : %s", alperActiveBoard().chip);
   UI.log(line);
-  snprintf(line, sizeof(line), "fw   : v%s", ALPER_FW_VERSION);
+  snprintf(line, sizeof(line), "fw  : v%s", ALPER_FW_VERSION);
   UI.log(line);
 }

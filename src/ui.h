@@ -1,6 +1,6 @@
-// AlperFirmware - thin UI abstraction.
-// Draws to TFT_eSPI when the active board has a display, otherwise logs over
-// Serial so headless targets (DevKits, Flipper dev boards, C5) still run.
+// AlperFirmware - ince UI katmani.
+// Aktif kartin ekrani varsa TFT_eSPI'ye cizer; yoksa (DevKit'ler, Flipper dev
+// board, C5 gibi ekransiz hedefler) Serial uzerinden loglar, boylece hepsi calisir.
 #pragma once
 #include <Arduino.h>
 #include "../include/boards.h"
@@ -10,16 +10,16 @@ class AlperUI {
 public:
   void begin();
   void clear();
-  void header(const char* title);          // crest + title bar
-  void statusBar();                        // battery / signal / clock
+  void header(const char* title);          // arma + baslik cubugu
+  void statusBar();                        // batarya / sinyal / saat
   void menuItem(int row, const char* label, bool selected, uint16_t color);
   void banner(const char* line, uint16_t color);
-  void log(const char* line);              // body text / serial echo
+  void log(const char* line);              // govde metni / serial ciktisi
   bool hasScreen() const { return _screen; }
 private:
   bool _screen = false;
 #ifdef ALPER_WITH_TFT
-  // TFT_eSPI tft; // instantiated in ui.cpp when a display is present
+  // TFT_eSPI tft; // ekran varsa ui.cpp icinde olusturulur
 #endif
 };
 
